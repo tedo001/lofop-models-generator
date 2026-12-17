@@ -3,7 +3,7 @@
   "python": "3.13.18",
   "torch": "2.15.0+cu132",
   "threads": 4,
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
   "cuda": false
  },
  "dataset": "shapes-hard test split (200 images)",
@@ -13,7 +13,7 @@
    "parameters": 1957660,
    "flops": 509750400,
    "gpu_fps": null,
-   "cpu_fps": 116.20713621146645,
+   "cpu_fps": 117.62162487686827,
    "size_mb": 7.85298,
    "int8_mb": 1.95766,
    "int8_mb_estimated": true,
@@ -39,7 +39,7 @@
    "parameters": 5510364,
    "flops": 1166769600,
    "gpu_fps": null,
-   "cpu_fps": 83.9153140116037,
+   "cpu_fps": 81.93594984870562,
    "size_mb": 22.077884,
    "int8_mb": 5.510364,
    "int8_mb_estimated": true,
@@ -59,6 +59,98 @@
    "map50_95": 0.5234521798946707,
    "accuracy_note": "",
    "stage": "teacher"
+  }
+ },
+ "coco": {
+  "rtdetr-r18": {
+   "image_size": 640,
+   "cpu_fps": 4.59443610020804,
+   "gpu_fps": null,
+   "parameters": 20174608,
+   "flops": 61071974400,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 640,
+    "cpu_threads": 4
+   }
+  },
+  "rtdetr-v2-s": {
+   "image_size": 640,
+   "cpu_fps": 4.409441863784101,
+   "gpu_fps": null,
+   "parameters": 20174608,
+   "flops": 61071974400,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 640,
+    "cpu_threads": 4
+   }
+  },
+  "dfine-n": {
+   "image_size": 640,
+   "cpu_fps": 13.788638496951425,
+   "gpu_fps": null,
+   "parameters": 3770421,
+   "flops": 7213820800,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 640,
+    "cpu_threads": 4
+   }
+  },
+  "dfine-s": {
+   "image_size": 640,
+   "cpu_fps": 6.737431753941969,
+   "gpu_fps": null,
+   "parameters": 10309605,
+   "flops": 27360550400,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 640,
+    "cpu_threads": 4
+   }
+  },
+  "rfdetr-nano": {
+   "image_size": 384,
+   "cpu_fps": 10.052807750965908,
+   "gpu_fps": null,
+   "parameters": 30467298,
+   "flops": 28649158656,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 384,
+    "cpu_threads": 4
+   }
   }
  }
 }
