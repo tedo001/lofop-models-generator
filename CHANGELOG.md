@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **End-to-end Colab notebook** `notebooks/lofop_end_to_end_colab.ipynb`. It runs train, predict, export, load, fine-tune, predict and export in one notebook.
+  - **Models:** every trainable LOFOP model, native or adapter (RT-DETR, RF-DETR, D-FINE).
+  - **Distillation:** an optional teacher, through `lmg.distill.TeacherGuide`.
+  - **Datasets:** COCO128, a COCO128 class subset, Pascal VOC, Kaggle (through `kagglehub`), or a COCO / YOLO / VOC zip or folder.
+  - **Prediction:** on dataset images, uploaded images and video, with charts.
+  - **Export:** to every LOFOP format. The ONNX file is checked on the torch-free runtime.
+  - **Model files:** a native model saves as a `.pt`. Adapter weights are packed with their name and classes into one `.lofop.zip`, which the notebook loads back from Colab, Drive or an upload from your computer.
+
 ## 0.4.0 - 2026-12-16
 
 ### Added
