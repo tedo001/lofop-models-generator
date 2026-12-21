@@ -4,6 +4,14 @@
 
 ### Added
 
+- **Simple class-incremental Colab notebook** `notebooks/lofop_simple_colab.ipynb`. Stage 1 trains the first 10 classes; every fine-tune adds the next 10 and keeps the classes the model knows.
+  - **Training:** one line per epoch with every loss term, validation mAP and learning rate; an optional teacher for distillation.
+  - **Saving:** each stage saves `stage<N>_<classes>cls_<model>.pt` automatically, adapters included. The adapter's weight files are packed inside the `.pt`.
+  - **Graphs:** one per loss term, validation and learning rate.
+  - **Prediction:** a photo or video from your computer, a webcam photo, or the live webcam in Colab.
+  - **Export and download:** ONNX (checked torch-free), `.pt`, OpenVINO, TorchScript, LiteRT, TensorRT, each in its own folder.
+  - **Fine-tuning:** loads a saved `.pt` from this session, an upload or Drive. The data comes from the same dataset, COCO128, COCO val2017, Kaggle, a zip or a folder.
+- **`lmg.colab`**, the tested helpers behind that notebook: dataset loading, class stages (`class_plan`, `next_stage_classes`, `stage_split`), `EpochPrinter`, `train`, `save_pt` / `load_pt`, `add_classes` (grows a native class head and keeps every weight that fits), graphs, photo / video / webcam prediction, `export` and `download`.
 - **End-to-end Colab notebook** `notebooks/lofop_end_to_end_colab.ipynb`. It runs train, predict, export, load, fine-tune, predict and export in one notebook.
   - **Models:** every trainable LOFOP model, native or adapter (RT-DETR, RF-DETR, D-FINE).
   - **Distillation:** an optional teacher, through `lmg.distill.TeacherGuide`.
