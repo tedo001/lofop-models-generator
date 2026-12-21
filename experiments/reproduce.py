@@ -172,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
 
     log_path = results / "reproduce_log.json"
     log = json.loads(log_path.read_text()) if log_path.is_file() else {"stages": {}}
+    # Top-level git and versions describe the latest invocation; each stage keeps
+    # the commit it ran at, so a later ``--only`` run does not hide an earlier one.
     log.update(git=git_state(), versions=versions(), quick=args.quick,
                settings={k: env[k] for k in sorted(QUICK) if k in env})
     failed = []
@@ -197,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
             code = subprocess.run(command, cwd=HERE, env={**env, **extra}, stdout=stream,
                                   stderr=subprocess.STDOUT).returncode
         log["stages"][stage] = {"command": " ".join(["python", *script]), "exit": code,
+                                "git": git_state(),
                                 "seconds": time.time() - start, "log": str(logs / f"{stage}.log"),
                                 "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
         log_path.write_text(json.dumps(log, indent=1))

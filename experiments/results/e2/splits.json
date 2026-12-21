@@ -1,0 +1,12 @@
+{
+ "images": {
+  "train": 600,
+  "pool": 200,
+  "test": 200
+ },
+ "train_on": "train",
+ "select_on": "pool",
+ "mine_from": "train",
+ "report_on": "test",
+ "disjoint": "no shared image id, file name or pixel content (SHA-256)"
+}

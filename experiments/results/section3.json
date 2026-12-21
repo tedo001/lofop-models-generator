@@ -1,0 +1,496 @@
+{
+ "sources": {
+  "e1": "e1_coco_zoo.json",
+  "e2": "e2/*.json",
+  "e3": "e3_export_runtime.json",
+  "e6": "e6_dashboard_benchmark.json",
+  "e4": "e4_loader.json",
+  "e5": "e5_nms.json"
+ },
+ "e1": {
+  "images": 500,
+  "boxes": 3541,
+  "models": {
+   "rtdetr-r18": {
+    "map50_95": 0.4946156676050902,
+    "map50": 0.6587366239597324,
+    "params": 20174608,
+    "gflops": 61.0719744,
+    "cpu_fps": 3.4616947097882873,
+    "pycocotools_map50_95": 0.49752793432536013
+   },
+   "rtdetr-v2-s": {
+    "map50_95": 0.5053251454074413,
+    "map50": 0.6702740712924662,
+    "params": 20174608,
+    "gflops": 61.0719744,
+    "cpu_fps": 3.2306639841791465,
+    "pycocotools_map50_95": 0.5082476945242962
+   },
+   "dfine-n": {
+    "map50_95": 0.4554092327968205,
+    "map50": 0.6232228017949161,
+    "params": 3770421,
+    "gflops": 7.2138208,
+    "cpu_fps": 7.444715579289835,
+    "pycocotools_map50_95": 0.4579645466335471
+   },
+   "dfine-s": {
+    "map50_95": 0.5121985871226034,
+    "map50": 0.6755317433651056,
+    "params": 10309605,
+    "gflops": 27.3605504,
+    "cpu_fps": 4.487945934858036,
+    "pycocotools_map50_95": 0.5153100681975087
+   },
+   "rfdetr-nano": {
+    "map50_95": 0.5080358205843446,
+    "map50": 0.6867912670130435,
+    "params": 30467298,
+    "gflops": 51.046324224,
+    "cpu_fps": 7.050135324164631,
+    "pycocotools_map50_95": 0.5108365652727648
+   }
+  }
+ },
+ "e2": {
+  "splits": {
+   "images": {
+    "train": 600,
+    "pool": 200,
+    "test": 200
+   },
+   "train_on": "train",
+   "select_on": "pool",
+   "mine_from": "train",
+   "report_on": "test",
+   "disjoint": "no shared image id, file name or pixel content (SHA-256)"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "test": {
+   "student": {
+    "map50_95": {
+     "mean": 0.48635890790390457,
+     "sd": 0.005611509506924031,
+     "n": 3
+    },
+    "map50": {
+     "mean": 0.6754831184242728,
+     "sd": 0.0062021798805465865,
+     "n": 3
+    }
+   },
+   "kd": {
+    "map50_95": {
+     "mean": 0.4861570056121131,
+     "sd": 0.004686909707007083,
+     "n": 3
+    },
+    "map50": {
+     "mean": 0.6923117820687485,
+     "sd": 0.005532790493066999,
+     "n": 3
+    }
+   },
+   "ft_hard": {
+    "map50_95": {
+     "mean": 0.482194182516118,
+     "sd": 0.007818854916585636,
+     "n": 3
+    },
+    "map50": {
+     "mean": 0.6755851565592307,
+     "sd": 0.0067712848416704025,
+     "n": 3
+    }
+   },
+   "ft_random": {
+    "map50_95": {
+     "mean": 0.4834977011439287,
+     "sd": 0.0025913284763695423,
+     "n": 3
+    },
+    "map50": {
+     "mean": 0.6732770953382246,
+     "sd": 0.006449964493679046,
+     "n": 3
+    }
+   },
+   "ft_all": {
+    "map50_95": {
+     "mean": 0.4791619152100286,
+     "sd": 0.0017674425845161574,
+     "n": 3
+    },
+    "map50": {
+     "mean": 0.6725006581703371,
+     "sd": 0.007294427992336754,
+     "n": 3
+    }
+   }
+  },
+  "teacher_test": {
+   "map50": 0.7145380111460433,
+   "map50_95": 0.5234521798946707,
+   "precision": 0.6136363636363636,
+   "recall": 0.8095952023988006
+  },
+  "hard_selected": [
+   {
+    "from_split": "train",
+    "images": 559,
+    "of": 600
+   },
+   {
+    "from_split": "train",
+    "images": 552,
+    "of": 600
+   },
+   {
+    "from_split": "train",
+    "images": 562,
+    "of": 600
+   }
+  ]
+ },
+ "e3": {
+  "lofop-n (student)": {
+   "exports": {
+    "onnx": {
+     "seconds": 3.8477290520004317,
+     "mb": 7.366887,
+     "parity": "parity passed (onnx, fp32, numeric gate, 16 images from the dataset's val split): max diff 2.29e-05 (limit 1e-03); detections 127 PyTorch / 127 backend, 127 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5281 -> 0.5281 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "openvino": {
+     "seconds": 1.894714443000339,
+     "mb": 7.187166,
+     "parity": "parity passed (openvino, fp32, numeric gate, 16 images from the dataset's val split): max diff 4.23e-05 (limit 1e-03); detections 127 PyTorch / 127 backend, 127 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5281 -> 0.5281 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "torchscript": {
+     "seconds": 0.38871531000040704,
+     "mb": 7.955947,
+     "parity": "parity passed (torchscript, fp32, numeric gate, 16 images from the dataset's val split): max diff 3.28e-05 (limit 1e-03); detections 127 PyTorch / 127 backend, 127 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5281 -> 0.5281 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "litert": {
+     "seconds": 6.4906266830003005,
+     "mb": 7.116786,
+     "parity": "parity passed (litert, fp32, numeric gate, 16 images from the dataset's val split): max diff 4.77e-05 (limit 1e-03); detections 127 PyTorch / 127 backend, 127 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5281 -> 0.5281 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "openvino_fp16": {
+     "seconds": 1.9724804799989215,
+     "mb": 4.299911,
+     "parity": "parity FAILED (openvino, fp16, numeric gate, 16 images from the dataset's val split): max diff 1.97e-02 (limit 1e-02); detections 127 PyTorch / 127 backend, 127 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5281 -> 0.5281 (drop +0.0000). raw outputs differ by 1.97e-02 > 1e-02",
+     "parity_passed": false
+    },
+    "onnx_int8": {
+     "seconds": 1.4234035600002244,
+     "mb": 2.375546,
+     "parity": "parity FAILED (onnx, int8, task gate, 16 images from the dataset's val split): detections 127 PyTorch / 129 backend, 88 matched, 39 missing, 41 extra; match rate 0.688; mAP@50-95 0.5281 -> 0.4832 (drop +0.0449). two-way match rate 0.688 < 0.9; mAP@50-95 drops by 0.0449 > 0.01",
+     "parity_passed": false
+    }
+   },
+   "accuracy": {
+    "pytorch": {
+     "map50_95": 0.48390948971515246,
+     "map50": 0.6822913176727521,
+     "detections": 15023
+    },
+    "onnx_fp32": {
+     "map50_95": 0.48390948971515246,
+     "map50": 0.6822913176727521,
+     "detections": 15023
+    },
+    "onnx_int8": {
+     "map50_95": 0.4493918136665282,
+     "map50": 0.6716382995115056,
+     "detections": 18360
+    }
+   },
+   "latency_ms": {
+    "pytorch_eager": 9.402751499692386,
+    "pytorch_fused": 8.039064500735549,
+    "ort_fp32": 3.159835999213101,
+    "ort_int8": 2.485426000021107,
+    "openvino_fp32": 3.3165890008604038
+   }
+  },
+  "lofop-s (teacher)": {
+   "exports": {
+    "onnx": {
+     "seconds": 2.9064173539991316,
+     "mb": 20.634425,
+     "parity": "parity passed (onnx, fp32, numeric gate, 16 images from the dataset's val split): max diff 3.05e-05 (limit 1e-03); detections 90 PyTorch / 90 backend, 90 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5274 -> 0.5274 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "openvino": {
+     "seconds": 2.173018391000369,
+     "mb": 20.449405,
+     "parity": "parity passed (openvino, fp32, numeric gate, 16 images from the dataset's val split): max diff 6.87e-05 (limit 1e-03); detections 90 PyTorch / 90 backend, 90 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5274 -> 0.5274 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "torchscript": {
+     "seconds": 0.4901010640005552,
+     "mb": 22.055761,
+     "parity": "parity passed (torchscript, fp32, numeric gate, 16 images from the dataset's val split): max diff 3.62e-05 (limit 1e-03); detections 90 PyTorch / 90 backend, 90 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5274 -> 0.5274 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "litert": {
+     "seconds": 6.204171204999511,
+     "mb": 20.374914,
+     "parity": "parity passed (litert, fp32, numeric gate, 16 images from the dataset's val split): max diff 6.87e-05 (limit 1e-03); detections 90 PyTorch / 90 backend, 90 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5274 -> 0.5274 (drop +0.0000)",
+     "parity_passed": true
+    },
+    "openvino_fp16": {
+     "seconds": 2.5206825410004967,
+     "mb": 12.769629,
+     "parity": "parity FAILED (openvino, fp16, numeric gate, 16 images from the dataset's val split): max diff 2.90e-02 (limit 1e-02); detections 90 PyTorch / 90 backend, 90 matched, 0 missing, 0 extra; match rate 1.000; mAP@50-95 0.5274 -> 0.5274 (drop +0.0000). raw outputs differ by 2.90e-02 > 1e-02",
+     "parity_passed": false
+    },
+    "onnx_int8": {
+     "seconds": 2.321733184999175,
+     "mb": 5.789269,
+     "parity": "parity FAILED (onnx, int8, task gate, 16 images from the dataset's val split): detections 90 PyTorch / 88 backend, 65 matched, 25 missing, 23 extra; match rate 0.730; mAP@50-95 0.5274 -> 0.4938 (drop +0.0336). two-way match rate 0.730 < 0.9; mAP@50-95 drops by 0.0336 > 0.01",
+     "parity_passed": false
+    }
+   },
+   "accuracy": {
+    "pytorch": {
+     "map50_95": 0.5242750036277687,
+     "map50": 0.7145380111460432,
+     "detections": 6587
+    },
+    "onnx_fp32": {
+     "map50_95": 0.5242750036277687,
+     "map50": 0.7145380111460432,
+     "detections": 6587
+    },
+    "onnx_int8": {
+     "map50_95": 0.4845045739633435,
+     "map50": 0.7154673372300511,
+     "detections": 8047
+    }
+   },
+   "latency_ms": {
+    "pytorch_eager": 12.962189500285604,
+    "pytorch_fused": 12.377645999549713,
+    "ort_fp32": 5.096859500554274,
+    "ort_int8": 3.7442464999912772,
+    "openvino_fp32": 4.555616500510951
+   }
+  }
+ },
+ "e6": {
+  "student": {
+   "parameters": 1957660,
+   "flops": 509750400,
+   "gpu_fps": null,
+   "cpu_fps": 116.20713621146645,
+   "size_mb": 7.85298,
+   "int8_mb": 1.95766,
+   "map50": 0.6822913176727521,
+   "map50_95": 0.48382210928678326,
+   "image_size": 160
+  },
+  "teacher": {
+   "parameters": 5510364,
+   "flops": 1166769600,
+   "gpu_fps": null,
+   "cpu_fps": 83.9153140116037,
+   "size_mb": 22.077884,
+   "int8_mb": 5.510364,
+   "map50": 0.7145380111460433,
+   "map50_95": 0.5234521798946707,
+   "image_size": 160
+  }
+ },
+ "e4": {
+  "machine": {
+   "python": "3.13.18",
+   "torch": "2.15.0+cu132",
+   "threads": 4,
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "cuda": false
+  },
+  "images": 500,
+  "rows": [
+   {
+    "pipeline": "Letterbox",
+    "workers": 0,
+    "img_s": 111.29823274890586,
+    "min": 107.70020535166003,
+    "max": 113.44791149459714
+   },
+   {
+    "pipeline": "Letterbox",
+    "workers": 1,
+    "img_s": 90.85960006488345,
+    "min": 90.20223025036536,
+    "max": 91.11472245812955
+   },
+   {
+    "pipeline": "Letterbox",
+    "workers": 2,
+    "img_s": 166.97335754136424,
+    "min": 153.52730852072273,
+    "max": 173.02532031152134
+   },
+   {
+    "pipeline": "Letterbox",
+    "workers": 4,
+    "img_s": 256.25087309798806,
+    "min": 248.9732321499796,
+    "max": 264.26264039327884
+   },
+   {
+    "pipeline": "Letterbox + flip",
+    "workers": 0,
+    "img_s": 114.34774907653626,
+    "min": 110.26218690144094,
+    "max": 118.34010206609325
+   },
+   {
+    "pipeline": "Letterbox + flip",
+    "workers": 1,
+    "img_s": 83.05581068902204,
+    "min": 78.7477521739611,
+    "max": 89.68571340027047
+   },
+   {
+    "pipeline": "Letterbox + flip",
+    "workers": 2,
+    "img_s": 154.97945027969277,
+    "min": 154.08049729237226,
+    "max": 166.9217138647422
+   },
+   {
+    "pipeline": "Letterbox + flip",
+    "workers": 4,
+    "img_s": 211.90639630132034,
+    "min": 211.120289256022,
+    "max": 234.35831200368435
+   },
+   {
+    "pipeline": "Mosaic + colour jitter",
+    "workers": 0,
+    "img_s": 39.30152927583498,
+    "min": 36.11879517850584,
+    "max": 40.12332779164528
+   },
+   {
+    "pipeline": "Mosaic + colour jitter",
+    "workers": 1,
+    "img_s": 27.627712315909616,
+    "min": 25.79933359207756,
+    "max": 28.81579776641694
+   },
+   {
+    "pipeline": "Mosaic + colour jitter",
+    "workers": 2,
+    "img_s": 39.477926018102316,
+    "min": 37.285586704761116,
+    "max": 44.66805367804725
+   },
+   {
+    "pipeline": "Mosaic + colour jitter",
+    "workers": 4,
+    "img_s": 70.34797230551621,
+    "min": 70.04049905270013,
+    "max": 75.2147989870555
+   }
+  ]
+ },
+ "e5": [
+  {
+   "boxes": 100,
+   "iou": 0.5,
+   "ms": {
+    "lofop_cpp": 0.008994000381790102,
+    "torchvision": 0.02181550007662736,
+    "python": 0.23305750073632225
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  },
+  {
+   "boxes": 100,
+   "iou": 0.7,
+   "ms": {
+    "lofop_cpp": 0.010275500244461,
+    "torchvision": 0.02285249956912594,
+    "python": 0.356275500053016
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  },
+  {
+   "boxes": 1000,
+   "iou": 0.5,
+   "ms": {
+    "lofop_cpp": 0.5995204992359504,
+    "torchvision": 0.7171490005930536,
+    "python": 16.54674550081836
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  },
+  {
+   "boxes": 1000,
+   "iou": 0.7,
+   "ms": {
+    "lofop_cpp": 1.018956000734761,
+    "torchvision": 1.2169579995315871,
+    "python": 29.52900750005938
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  },
+  {
+   "boxes": 5000,
+   "iou": 0.5,
+   "ms": {
+    "lofop_cpp": 12.84632850001799,
+    "torchvision": 14.896995500748744,
+    "python": 644.6525880000991
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  },
+  {
+   "boxes": 5000,
+   "iou": 0.7,
+   "ms": {
+    "lofop_cpp": 25.347251999846776,
+    "torchvision": 32.18809499958297,
+    "python": 788.6642289995507
+   },
+   "same_boxes": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   }
+  }
+ ]
+}

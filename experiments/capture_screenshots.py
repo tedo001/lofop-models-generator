@@ -38,6 +38,7 @@ def main(out: Path, steps: list[str]) -> None:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     out.mkdir(parents=True, exist_ok=True)
 
+    from PySide6.QtCore import QEventLoop, QTimer
     from PySide6.QtWidgets import QApplication, QScrollArea
 
     app = QApplication([])
@@ -57,9 +58,11 @@ def main(out: Path, steps: list[str]) -> None:
     window.show()
 
     def pump(seconds: float = 0.6) -> None:
-        end = time.monotonic() + seconds
-        while time.monotonic() < end:
-            app.processEvents()
+        # Wait in an idle event loop: a busy processEvents() loop keeps one core at
+        # 100 % and slows the Dashboard's timing in the worker process ~50x.
+        loop = QEventLoop()
+        QTimer.singleShot(int(seconds * 1000), loop.quit)
+        loop.exec()
 
     def wait(cond, limit: float = 240) -> None:
         end = time.monotonic() + limit

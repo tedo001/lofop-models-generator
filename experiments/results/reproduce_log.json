@@ -1,0 +1,88 @@
+{
+ "stages": {
+  "e2_studio_workflow": {
+   "command": "python e2_studio_workflow.py",
+   "exit": 0,
+   "seconds": 9884.20000576973,
+   "log": "/home/user/sx_work/logs/e2_studio_workflow.log",
+   "finished": "2026-12-16T20:18:10"
+  },
+  "e2_footprint": {
+   "command": "python e2_footprint.py",
+   "exit": 0,
+   "seconds": 1.6734673976898193,
+   "log": "/home/user/sx_work/logs/e2_footprint.log",
+   "finished": "2026-12-16T20:18:11"
+  },
+  "e3_export_runtime": {
+   "command": "python e3_export_runtime.py",
+   "exit": 0,
+   "seconds": 98.81010937690735,
+   "log": "/home/user/sx_work/logs/e3_export_runtime.log",
+   "finished": "2026-12-16T20:19:50"
+  },
+  "e6_dashboard_benchmark": {
+   "command": "python e6_dashboard_benchmark.py",
+   "exit": 0,
+   "seconds": 5.408504962921143,
+   "log": "/home/user/sx_work/logs/e6_dashboard_benchmark.log",
+   "finished": "2026-12-16T20:19:56"
+  },
+  "e4_loader": {
+   "command": "python e4_loader.py",
+   "exit": 0,
+   "seconds": 328.2041161060333,
+   "log": "/home/user/sx_work/logs/e4_loader.log",
+   "finished": "2026-12-16T20:25:24"
+  },
+  "e5_nms": {
+   "command": "python e5_nms.py",
+   "exit": 0,
+   "seconds": 18.22502112388611,
+   "log": "/home/user/sx_work/logs/e5_nms.log",
+   "finished": "2026-12-16T20:25:42"
+  },
+  "e1_coco_zoo": {
+   "command": "python e1_coco_zoo.py",
+   "exit": 0,
+   "seconds": 1206.276731967926,
+   "log": "/home/user/sx_work/logs/e1_coco_zoo.log",
+   "finished": "2026-12-16T20:45:48"
+  },
+  "e1b_latency": {
+   "command": "python e1b_latency.py",
+   "exit": 0,
+   "seconds": 72.1817774772644,
+   "log": "/home/user/sx_work/logs/e1b_latency.log",
+   "finished": "2026-12-16T20:47:01"
+  },
+  "summary": {
+   "exit": 0,
+   "seconds": 0.0033197402954101562,
+   "wrote": "section3.json"
+  },
+  "quality": {
+   "command": "python quality.py",
+   "exit": 0,
+   "seconds": 82.8482677936554,
+   "log": "/home/user/sx_work/logs/quality.log",
+   "finished": "2026-12-16T20:49:17"
+  }
+ },
+ "git": {
+  "commit": "8622205ea805256cd2d62cd3316ead29fee66031",
+  "dirty": true
+ },
+ "versions": {
+  "python": "3.13.18",
+  "lmg": "0.4.0",
+  "lofop": "1.3.2",
+  "torch": "2.15.0+cu132",
+  "torchvision": "0.29.2+cu132",
+  "onnxruntime": "1.29.0",
+  "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "numpy": "2.5.3"
+ },
+ "quick": false,
+ "settings": {}
+}

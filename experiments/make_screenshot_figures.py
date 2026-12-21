@@ -48,7 +48,7 @@ def main(shots: Path, out: Path = OUT) -> None:
         panel(shots / "train2.png", (x0, 440, x1, 1480), "(b) Train & Distill"),
     ], cols=2)
     bottom = grid([
-        panel(shots / "dashboard.png", (x0, 1190, x1, 1760), "(c) Live Dashboard"),
+        panel(shots / "dashboard.png", (x0, 1150, x1, 1720), "(c) Live Dashboard"),
         panel(shots / "export_log.png", (x0, 1290, x1, 1860), "(d) Export & Publish"),
     ], cols=2)
     fig1 = Image.new("RGB", (max(top.width, bottom.width), top.height + bottom.height + 40),

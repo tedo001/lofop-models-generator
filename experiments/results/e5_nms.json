@@ -1,0 +1,262 @@
+{
+ "machine": {
+  "python": "3.13.18",
+  "torch": "2.15.0+cu132",
+  "threads": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cuda": false
+ },
+ "lofop_ops_backend": "native",
+ "torchvision": "0.29.2+cu132",
+ "runs": 30,
+ "input": "clustered xyxy float32 boxes in a 640 px image (seed = box count)",
+ "statistic": "median wall time in ms (q1, q3 alongside); 3 warm-up calls",
+ "cases": [
+  {
+   "boxes": 100,
+   "iou_threshold": 0.5,
+   "kept": {
+    "lofop_cpp": 14,
+    "torchvision": 14,
+    "python": 14
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 0.008994000381790102,
+     "q1_ms": 0.008644500667287502,
+     "q3_ms": 0.00946200043472345,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 0.02181550007662736,
+     "q1_ms": 0.021381250462582102,
+     "q3_ms": 0.022344750050251605,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 0.23305750073632225,
+     "q1_ms": 0.22796774965172517,
+     "q3_ms": 0.24725399907765677,
+     "runs": 30
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 25.91255179488175,
+   "cpp_vs_torchvision": 0.4122756916045245
+  },
+  {
+   "boxes": 100,
+   "iou_threshold": 0.7,
+   "kept": {
+    "lofop_cpp": 29,
+    "torchvision": 29,
+    "python": 29
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 0.010275500244461,
+     "q1_ms": 0.010170000678044744,
+     "q3_ms": 0.010602999736875063,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 0.02285249956912594,
+     "q1_ms": 0.022587500552617712,
+     "q3_ms": 0.02359300060561509,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 0.356275500053016,
+     "q1_ms": 0.3518875005283917,
+     "q3_ms": 0.374191500213783,
+     "runs": 30
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 34.67232656094442,
+   "cpp_vs_torchvision": 0.44964447820593556
+  },
+  {
+   "boxes": 1000,
+   "iou_threshold": 0.5,
+   "kept": {
+    "lofop_cpp": 125,
+    "torchvision": 125,
+    "python": 125
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 0.5995204992359504,
+     "q1_ms": 0.5915707506574108,
+     "q3_ms": 0.6097399996178865,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 0.7171490005930536,
+     "q1_ms": 0.7051224997667305,
+     "q3_ms": 0.7262335011546384,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 16.54674550081836,
+     "q1_ms": 16.520397500244144,
+     "q3_ms": 16.582301249854936,
+     "runs": 30
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 27.59996617614594,
+   "cpp_vs_torchvision": 0.8359775984351521
+  },
+  {
+   "boxes": 1000,
+   "iou_threshold": 0.7,
+   "kept": {
+    "lofop_cpp": 265,
+    "torchvision": 265,
+    "python": 265
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 1.018956000734761,
+     "q1_ms": 1.0123070001100132,
+     "q3_ms": 1.0273347511429165,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 1.2169579995315871,
+     "q1_ms": 1.2086844994882995,
+     "q3_ms": 1.2335804995018407,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 29.52900750005938,
+     "q1_ms": 29.459052499532845,
+     "q3_ms": 29.615383250074956,
+     "runs": 30
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 28.979668875561114,
+   "cpp_vs_torchvision": 0.8372975904895337
+  },
+  {
+   "boxes": 5000,
+   "iou_threshold": 0.5,
+   "kept": {
+    "lofop_cpp": 601,
+    "torchvision": 601,
+    "python": 601
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 12.84632850001799,
+     "q1_ms": 12.774663500749739,
+     "q3_ms": 12.94791649979743,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 14.896995500748744,
+     "q1_ms": 14.845136000531056,
+     "q3_ms": 15.015354249499069,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 644.6525880000991,
+     "q1_ms": 614.8558080003568,
+     "q3_ms": 648.3541979996517,
+     "runs": 3
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 50.18185452747813,
+   "cpp_vs_torchvision": 0.8623435846088773
+  },
+  {
+   "boxes": 5000,
+   "iou_threshold": 0.7,
+   "kept": {
+    "lofop_cpp": 1283,
+    "torchvision": 1283,
+    "python": 1283
+   },
+   "ms": {
+    "lofop_cpp": {
+     "median_ms": 25.347251999846776,
+     "q1_ms": 24.769494500105793,
+     "q3_ms": 26.483539999844652,
+     "runs": 30
+    },
+    "torchvision": {
+     "median_ms": 32.18809499958297,
+     "q1_ms": 29.059851500278455,
+     "q3_ms": 34.244846749516,
+     "runs": 30
+    },
+    "python": {
+     "median_ms": 788.6642289995507,
+     "q1_ms": 780.0536649992864,
+     "q3_ms": 802.9788820003887,
+     "runs": 3
+    }
+   },
+   "same_boxes_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "same_order_as_torchvision": {
+    "lofop_cpp": true,
+    "torchvision": true,
+    "python": true
+   },
+   "speedup_cpp_vs_python": 31.114387824144334,
+   "cpp_vs_torchvision": 0.787472884001839
+  }
+ ]
+}

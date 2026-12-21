@@ -1,0 +1,23 @@
+{
+ "studio_tests": {
+  "tests": 161,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 161,
+  "exit_code": 0
+ },
+ "studio_test_files": 20,
+ "src": {
+  "files": 33,
+  "physical_lines": 6710,
+  "code_lines": 5596
+ },
+ "tests": {
+  "files": 22,
+  "physical_lines": 2432,
+  "code_lines": 1858
+ },
+ "lines_rule": "non-blank lines that are not '#' comments; docstrings count",
+ "engine_tests_collected": 1499
+}

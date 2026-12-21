@@ -1,0 +1,64 @@
+{
+ "machine": {
+  "python": "3.13.18",
+  "torch": "2.15.0+cu132",
+  "threads": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cuda": false
+ },
+ "dataset": "shapes-hard test split (200 images)",
+ "rows": {
+  "student": {
+   "name": "/home/user/sx_work/e2_runs/n-16-12-2026/best.pt",
+   "parameters": 1957660,
+   "flops": 509750400,
+   "gpu_fps": null,
+   "cpu_fps": 116.20713621146645,
+   "size_mb": 7.85298,
+   "int8_mb": 1.95766,
+   "int8_mb_estimated": true,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 160,
+    "cpu_threads": 4,
+    "cuda_device": null
+   },
+   "map50": 0.6822913176727521,
+   "map50_95": 0.48382210928678326,
+   "accuracy_note": "",
+   "stage": "student_seed0"
+  },
+  "teacher": {
+   "name": "/home/user/sx_work/e2_runs/s-16-12-2026/best.pt",
+   "parameters": 5510364,
+   "flops": 1166769600,
+   "gpu_fps": null,
+   "cpu_fps": 83.9153140116037,
+   "size_mb": 22.077884,
+   "int8_mb": 5.510364,
+   "int8_mb_estimated": true,
+   "protocol": {
+    "batch": 1,
+    "warmup": 3,
+    "iterations": 10,
+    "statistic": "median",
+    "input": "random tensor at the model's input size",
+    "timed": "network forward only: no image decoding, pre-processing, box decoding or NMS",
+    "precision": "fp32",
+    "image_size": 160,
+    "cpu_threads": 4,
+    "cuda_device": null
+   },
+   "map50": 0.7145380111460433,
+   "map50_95": 0.5234521798946707,
+   "accuracy_note": "",
+   "stage": "teacher"
+  }
+ }
+}

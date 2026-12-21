@@ -1,7 +1,7 @@
 {
  "python": "3.13.18",
  "torch": "2.15.0+cu132",
- "threads": 2,
+ "threads": 4,
  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
  "cuda": false
 }
