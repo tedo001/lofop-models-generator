@@ -401,7 +401,11 @@ def benchmark(path: str, image_size: int | None = None, *, progress: Progress, d
 
 
 def calibration_inputs(data: Any, image_size: int, count: int = 64) -> list:
-    """Letterboxed ``(1, 3, S, S)`` tensors from the dataset, for INT8 calibration."""
+    """Letterboxed ``(1, 3, S, S)`` tensors from the dataset, for INT8 calibration.
+
+    Used by ``experiments/e3_export_runtime.py``, which quantises ONNX files
+    with ONNX Runtime; the studio's own exports are FP32 or FP16.
+    """
     from lofop.training.torch_data import letterbox_image
     from PIL import Image
 
@@ -417,8 +421,8 @@ def calibration_inputs(data: Any, image_size: int, count: int = 64) -> list:
     return inputs
 
 
-def export_model(path: str, *, fmt: str, out: Path, fuse: bool, half: bool, int8: bool,
-                 dynamic: bool, device: str, data: Any, progress: Progress,
+def export_model(path: str, *, fmt: str, out: Path, fuse: bool, half: bool, dynamic: bool,
+                 device: str, data: Any, progress: Progress,
                  parity: bool = True, parity_images: int = 16) -> Path:
     """Load, optionally fuse, export one checkpoint, and run the parity gate.
 
@@ -436,13 +440,8 @@ def export_model(path: str, *, fmt: str, out: Path, fuse: bool, half: bool, int8
         progress("fusing conv + batch-norm (and re-parameterising) for inference")
         model.fuse()
     kwargs: dict[str, Any] = {"format": fmt}
-    if fmt in ("tensorrt", "openvino"):
+    if fmt == "openvino":
         kwargs["half"] = half
-    if fmt == "tensorrt" and int8:
-        if data is None:
-            raise ValueError("INT8 needs calibration images: choose a dataset in Datasets")
-        progress("collecting calibration images")
-        kwargs.update(int8=True, calibration_inputs=calibration_inputs(data, model.image_size))
     if fmt in ("onnx", "openvino"):
         kwargs["dynamic"] = dynamic
     progress(f"exporting to {fmt}")
@@ -454,7 +453,7 @@ def export_model(path: str, *, fmt: str, out: Path, fuse: bool, half: bool, int8
         from lmg import parity as gate
 
         report = gate.check(path, written, fmt=fmt,
-                            precision=gate.precision_of(fmt, half=half, int8=int8), data=data,
+                            precision=gate.precision_of(fmt, half=half), data=data,
                             config=gate.ParityConfig(images=parity_images), progress=progress)
         progress(f"parity report: {gate.save(report, written)}")
         if report.passed is False:

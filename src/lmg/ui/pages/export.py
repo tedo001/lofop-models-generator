@@ -24,7 +24,6 @@ DEFAULT_REPO = "tedo001/LOFOPV1-WEIGHTS"
 
 
 # Kept importable from here, as in 0.1.
-calibration_inputs = tasks.calibration_inputs
 export_model = tasks.export_model
 publish = tasks.publish
 
@@ -45,7 +44,6 @@ class ExportPage(Page):
             self.format.addItem(title, name)
         self.format.currentIndexChanged.connect(self._format_changed)
         self.half = QCheckBox("FP16")
-        self.int8 = QCheckBox("INT8 (calibrated on the dataset)")
         self.dynamic = QCheckBox("Dynamic shapes")
         self.export_button = button("Export", "Primary", self.run_export)
         self.task_bar = TaskBar()
@@ -56,7 +54,7 @@ class ExportPage(Page):
         self.format_note = label("", "Note", wrap=True)
         export.body.addLayout(hbox(field("Checkpoint", self.picker), 1))
         export.body.addLayout(hbox(field("Format", self.format), self.fuse, self.half,
-                                   self.int8, self.dynamic, None, self.export_button))
+                                   self.dynamic, None, self.export_button))
         export.body.addWidget(self.format_note)
         export.body.addWidget(self.task_bar)
         export.body.addLayout(hbox(self.open_folder, None))
@@ -106,11 +104,9 @@ class ExportPage(Page):
 
     def _format_changed(self, *_: object) -> None:
         fmt = self.format.currentData()
-        self.half.setEnabled(fmt in ("tensorrt", "openvino"))
-        self.int8.setEnabled(fmt == "tensorrt")
+        self.half.setEnabled(fmt == "openvino")
         self.dynamic.setEnabled(fmt in ("onnx", "openvino"))
         notes = {
-            "tensorrt": "TensorRT builds an engine for this GPU (needs CUDA and tensorrt).",
             "openvino": "Needs the openvino package (pip install "
                         "'lofop-models-generator[export]').",
             "litert": "Needs ai-edge-torch (pip install 'lofop-models-generator[export]').",
@@ -170,17 +166,13 @@ class ExportPage(Page):
             return
         fmt = self.format.currentData()
         suffix = next(s for name, _, s in catalog.EXPORT_FORMATS if name == fmt)
-        if fmt == "tensorrt" and not self.state.gpu.cuda:
-            self.log.add("TensorRT export needs a CUDA GPU")
-            return
         source = Path(path)
         tag = "-fused" if self.fuse.isChecked() else ""
         out = self.state.home / "exports" / f"{source.parent.name}-{source.stem}{tag}{suffix}"
-        device = "cuda" if fmt == "tensorrt" else self.state.inference_device()
         data = self.state.dataset.data if self.state.dataset else None
         options = dict(fmt=fmt, out=out, fuse=self.fuse.isChecked(),
-                       half=self.half.isChecked(), int8=self.int8.isChecked(),
-                       dynamic=self.dynamic.isChecked(), device=device, data=data)
+                       half=self.half.isChecked(), dynamic=self.dynamic.isChecked(),
+                       device=self.state.inference_device(), data=data)
 
         def done(written: Path) -> None:
             self.task_bar.finish(f"exported to {written}")

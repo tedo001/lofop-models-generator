@@ -271,11 +271,9 @@ def _map(results: list[Any], truth: list[Any]) -> float:
     return float(evaluate_detections(predictions, targets).map50_95)
 
 
-def precision_of(fmt: str, *, half: bool = False, int8: bool = False) -> str:
-    """The precision an export runs at: ``int8``, ``fp16`` or ``fp32``."""
-    if int8:
-        return "int8"
-    return "fp16" if half and fmt in ("tensorrt", "openvino") else "fp32"
+def precision_of(fmt: str, *, half: bool = False) -> str:
+    """The precision an export runs at: ``fp16`` or ``fp32``."""
+    return "fp16" if half and fmt == "openvino" else "fp32"
 
 
 def check(checkpoint: str | Path, exported: str | Path, *, fmt: str, precision: str = "fp32",
@@ -291,8 +289,7 @@ def check(checkpoint: str | Path, exported: str | Path, *, fmt: str, precision: 
     common = dict(backend=fmt, precision=precision, config=asdict(cfg))
     if fmt not in RUNNABLE:
         return ParityReport(gate="skipped", images=0, image_source="", passed=None,
-                            reasons=[f"{fmt} files need their own runtime (a TensorRT engine "
-                                     "runs only on the GPU it was built for)"], **common)
+                            reasons=[f"the gate has no runtime for {fmt} files"], **common)
     model = LOFOP(str(checkpoint), device="cpu")
     wrapper = as_export_module(model.model).cpu().eval()
     names = tuple(wrapper.output_names)

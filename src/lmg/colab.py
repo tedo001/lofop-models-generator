@@ -603,7 +603,7 @@ def save_pt(name: str, weights: str | Path, target: str | Path,
 def load_pt(path: str | Path, work: str | Path, device: str) -> tuple[Any, str]:
     """(model, name) from a ``.pt`` of :func:`save_pt`, a LOFOP checkpoint or an export.
 
-    An exported file (``.onnx``, ``.xml``, ``.engine``, ``.tflite``,
+    An exported file (``.onnx``, ``.xml``, ``.tflite``,
     ``.torchscript``) loads for prediction only: it holds the fused deployment
     graph, not trainable weights.
     """
@@ -1071,13 +1071,16 @@ def live_webcam(model: Any, conf: float = 0.25, seconds: float = 60) -> list[dic
 
 
 FORMAT_SUFFIX = {"onnx": ".onnx", "openvino": ".xml", "torchscript": ".torchscript",
-                 "litert": ".tflite", "tensorrt": ".engine"}
+                 "litert": ".tflite"}
 FORMAT_TOOLS = {"openvino": ("openvino", "lofop[openvino]"),
-                "litert": ("ai_edge_litert", "lofop[litert]"),
-                "tensorrt": ("tensorrt", "lofop[tensorrt]")}
+                "litert": ("ai_edge_litert", "lofop[litert]")}
 
 
 def _ensure_tools(fmt: str) -> None:
+    from lmg.catalog import REFUSED_FORMATS
+
+    if fmt in REFUSED_FORMATS:
+        raise ValueError(REFUSED_FORMATS[fmt])
     module, extra = FORMAT_TOOLS.get(fmt, (None, None))
     if module is None:
         return

@@ -43,6 +43,12 @@ def test_refused_teacher_cannot_be_loaded():
         TeacherGuide("rfdetr-xl", ["person"], device="cpu")
 
 
+def test_every_offered_export_format_is_open_source():
+    names = {name for name, _, _ in catalog.EXPORT_FORMATS}
+    assert names == {"onnx", "openvino", "litert", "torchscript"}
+    assert not names & set(catalog.REFUSED_FORMATS)
+
+
 def test_hub_datasets():
     names = {name for name, _, _ in catalog.hub_datasets()}
     assert {"coco", "coco128", "voc", "objects365"} <= names

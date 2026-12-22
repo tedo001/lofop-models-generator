@@ -13,7 +13,7 @@ url: "https://github.com/tedo001/lofop-models-generator"
 abstract: >-
   A desktop studio for building LOFOP object-detection models: dataset download and
   checks, CUDA training with optional Apache-2.0 teacher distillation, live telemetry,
-  validation with error analysis, and export to ONNX, OpenVINO, LiteRT, TensorRT and
+  validation with error analysis, and export to ONNX, OpenVINO, LiteRT and
   TorchScript behind a parity gate.
 keywords:
   - object detection

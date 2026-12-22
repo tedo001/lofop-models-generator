@@ -39,7 +39,7 @@ For training, install a CUDA build of PyTorch that matches your driver (for exam
 `--index-url https://download.pytorch.org/whl/cu126`), then the studio.
 
 Optional exporters: `python -m pip install ".[export]"` adds OpenVINO and LiteRT
-(`ai-edge-torch`). TensorRT export needs NVIDIA's `tensorrt` package and a GPU.
+(`ai-edge-torch`).
 
 ## Minimum versions
 

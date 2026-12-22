@@ -2,8 +2,8 @@
 E2 models, through the studio's Export & Publish code (``lmg.tasks.export_model``).
 
 INT8 here is ONNX Runtime static (QDQ) quantisation calibrated with the
-studio's own ``calibration_inputs``; the studio itself produces INT8 only as a
-TensorRT engine, which needs CUDA. Accuracy of every artefact is measured the
+studio's own ``calibration_inputs``; the studio itself exports FP32 and FP16
+only. Accuracy of every artefact is measured the
 same way: ``predict`` on the 200 test images and pycocotools.
 
 Every artefact also goes through the studio's parity gate (``lmg.parity``) on
@@ -186,7 +186,7 @@ def main() -> None:
             start = time.perf_counter()
             try:
                 written = export_model(ckpt, fmt=fmt, out=target, fuse=True, half=False,
-                                       int8=False, dynamic=False, device="cpu", data=SPEC,
+                                       dynamic=False, device="cpu", data=SPEC,
                                        progress=lambda m: None, parity=False)
                 row["exports"][fmt] = {"seconds": time.perf_counter() - start,
                                        "mb": size_of(written) / 1e6, "path": str(written)}
@@ -198,7 +198,7 @@ def main() -> None:
         start = time.perf_counter()
         try:
             written = export_model(ckpt, fmt="openvino", out=OUT / stem / "fp16" / f"{stem}.xml",
-                                   fuse=True, half=True, int8=False, dynamic=False,
+                                   fuse=True, half=True, dynamic=False,
                                    device="cpu", data=SPEC, progress=lambda m: None,
                                    parity=False)
             row["exports"]["openvino_fp16"] = {"seconds": time.perf_counter() - start,

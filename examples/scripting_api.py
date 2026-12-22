@@ -36,7 +36,7 @@ def main(out: Path) -> dict:
     # 3. Export to ONNX: the same call the Export & Publish workspace makes.
     #    The parity gate runs inside it and fails the export when it fails.
     onnx = export_model(str(checkpoint), fmt="onnx", out=out / "model.onnx", fuse=True,
-                        half=False, int8=False, dynamic=False, device="cpu", data=None,
+                        half=False, dynamic=False, device="cpu", data=None,
                         progress=print, parity=True, parity_images=4)
 
     # 4. The gate's report travels next to the exported file.

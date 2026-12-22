@@ -18,7 +18,7 @@ def _onnx(checkpoint, out):
     from lmg.tasks import export_model
 
     return export_model(str(checkpoint), fmt="onnx", out=out, fuse=True, half=False,
-                        int8=False, dynamic=False, device="cpu", data=None,
+                        dynamic=False, device="cpu", data=None,
                         progress=lambda m: None, parity=False)
 
 
@@ -107,8 +107,8 @@ def test_int8_gate_is_inconclusive_without_reference_detections(tiny_checkpoint,
     assert report.summary().startswith("parity INCONCLUSIVE")
 
 
-def test_tensorrt_is_skipped_not_passed(tiny_checkpoint, tmp_path):
-    report = parity.check(tiny_checkpoint, tmp_path / "m.engine", fmt="tensorrt")
+def test_a_format_without_a_runtime_is_skipped_not_passed(tiny_checkpoint, tmp_path):
+    report = parity.check(tiny_checkpoint, tmp_path / "m.npu", fmt="my-npu")
     assert report.gate == "skipped" and report.passed is None
     assert "skipped" in report.summary()
 
@@ -117,7 +117,6 @@ def test_precision_of_each_export():
     assert parity.precision_of("onnx") == "fp32"
     assert parity.precision_of("openvino", half=True) == "fp16"
     assert parity.precision_of("onnx", half=True) == "fp32"  # ONNX export ignores half
-    assert parity.precision_of("tensorrt", half=True, int8=True) == "int8"
 
 
 def test_export_runs_the_gate_and_saves_its_report(tiny_checkpoint, shapes_coco, tmp_path):
@@ -125,7 +124,7 @@ def test_export_runs_the_gate_and_saves_its_report(tiny_checkpoint, shapes_coco,
 
     seen = []
     written = export_model(str(tiny_checkpoint), fmt="onnx", out=tmp_path / "m.onnx",
-                           fuse=True, half=False, int8=False, dynamic=False, device="cpu",
+                           fuse=True, half=False, dynamic=False, device="cpu",
                            data=shapes_coco, progress=seen.append, parity_images=3)
     report = json.loads((tmp_path / "m.onnx.parity.json").read_text())
     assert written.is_file() and report["passed"] is True and report["images"] == 3

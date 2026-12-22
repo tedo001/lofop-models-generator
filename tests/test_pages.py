@@ -151,10 +151,11 @@ def test_video_source(tmp_path):
 
 def test_export_onnx_and_release(tiny_checkpoint, tmp_path, shapes_coco):
     pytest.importorskip("onnx")
-    from lmg.ui.pages.export import calibration_inputs, export_model, publish
+    from lmg.tasks import calibration_inputs
+    from lmg.ui.pages.export import export_model, publish
 
     written = export_model(str(tiny_checkpoint), fmt="onnx", out=tmp_path / "m.onnx",
-                           fuse=True, half=False, int8=False, dynamic=False, device="cpu",
+                           fuse=True, half=False, dynamic=False, device="cpu",
                            data=None, progress=lambda m: None)
     assert written.is_file()
     inputs = calibration_inputs(shapes_coco, 64, count=3)
@@ -175,11 +176,11 @@ def test_export_page_options(qtbot):
 
     page = ExportPage(make_state())
     qtbot.addWidget(page)
-    page.format.setCurrentIndex(page.format.findData("tensorrt"))
-    assert page.int8.isEnabled() and page.half.isEnabled() and not page.dynamic.isEnabled()
-    page.picker.set_path("x.pt")
-    page.run_export()  # TensorRT needs CUDA: refused, no job
-    assert page.job is None and "CUDA" in page.log.toPlainText()
+    assert page.format.findData("tensorrt") == -1  # proprietary licence: not offered
+    for fmt, half, dynamic in (("onnx", False, True), ("openvino", True, True),
+                               ("litert", False, False)):
+        page.format.setCurrentIndex(page.format.findData(fmt))
+        assert (page.half.isEnabled(), page.dynamic.isEnabled()) == (half, dynamic), fmt
     assert page.repo.text() == "tedo001/LOFOPV1-WEIGHTS"
     assert page.token.echoMode() == page.token.EchoMode.Password
     index = page.format.findData("torchscript")

@@ -28,11 +28,15 @@ REFUSED_PREFIXES = {
 #: Export formats, as (registry name, label, file suffix).
 EXPORT_FORMATS = (
     ("onnx", "ONNX", ".onnx"),
-    ("tensorrt", "TensorRT engine (CUDA)", ".engine"),
     ("openvino", "OpenVINO IR", ".xml"),
     ("litert", "LiteRT / TFLite", ".tflite"),
     ("torchscript", "TorchScript (deprecated)", ".torchscript"),
 )
+
+#: Export formats that are not offered, with the reason. LOFOP 1.3.2 still has them.
+_TENSORRT_REASON = ("TensorRT is under NVIDIA's proprietary licence and is not offered; export "
+                    "to ONNX, which runs on NVIDIA GPUs with ONNX Runtime")
+REFUSED_FORMATS = {"tensorrt": _TENSORRT_REASON, "engine": _TENSORRT_REASON}
 
 #: Why TorchScript is marked deprecated (shown on the Export page).
 TORCHSCRIPT_NOTE = ("TorchScript is deprecated in PyTorch (torch.jit.trace and torch.jit.script "

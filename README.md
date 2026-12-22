@@ -47,7 +47,7 @@ headless helpers (the CUDA gate and teacher distillation); the desktop UI is not
 | Notebook | What it does | Open |
 |---|---|---|
 | [`lofop_simple_colab.ipynb`](notebooks/lofop_simple_colab.ipynb) | **The simplest start: 10 classes, then 10 more with every fine-tune.** Pick a model (native or an RT-DETR / RF-DETR / D-FINE adapter), a dataset (COCO128, COCO val2017, Kaggle, a zip or a folder) and an optional teacher for distillation. Stage 1 trains the first 10 classes and prints **one line per epoch** with every loss term, the validation mAP and the learning rate. It then **saves `stage1_10cls_<model>.pt` automatically** and draws **one graph per loss term**. Prediction runs on a **photo or video from your computer, a webcam photo, or the live webcam**. Export goes to ONNX (checked torch-free), `.pt`, OpenVINO and more, then **downloads**. Fine-tuning **loads a saved `.pt`** (this session, an upload or Drive), **adds the next 10 classes** while keeping the known ones, and saves `stage2_20cls_<model>.pt`, `stage3_30cls_...`. Each stage gets the same predict and export cells; one switch runs all remaining stages. Built on `lmg.colab`. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/lofop_simple_colab.ipynb) |
-| [`lofop_end_to_end_colab.ipynb`](notebooks/lofop_end_to_end_colab.ipynb) | **The whole life of one model in one notebook.** Part A trains **any trainable LOFOP model**: native `lofop-*`, `lf-detr-*` and `-v1` models, or an RT-DETR / RF-DETR / D-FINE **adapter**. It trains on COCO128, a COCO128 class subset, Pascal VOC, a **Kaggle** dataset (`kagglehub`), or your own COCO / YOLO / VOC zip or folder, with an optional teacher for distillation. It plots the curves, evaluates, and predicts on dataset images, **images you upload** and **a video** (an annotated MP4 plus per-frame charts). It then exports to ONNX / OpenVINO / LiteRT / TorchScript / TensorRT, checks the ONNX file torch-free, and saves the model file. That file is a `.pt` for a native model and a `.lofop.zip` for adapter weights. Part B **loads a model**: the one just trained, a file uploaded from your computer, a file in Colab or Drive, or a pretrained zoo model. It **fine-tunes** that model on COCO128 or a Kaggle dataset (new classes get a new head), compares the scores before and after, then predicts and exports again. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/lofop_end_to_end_colab.ipynb) |
+| [`lofop_end_to_end_colab.ipynb`](notebooks/lofop_end_to_end_colab.ipynb) | **The whole life of one model in one notebook.** Part A trains **any trainable LOFOP model**: native `lofop-*`, `lf-detr-*` and `-v1` models, or an RT-DETR / RF-DETR / D-FINE **adapter**. It trains on COCO128, a COCO128 class subset, Pascal VOC, a **Kaggle** dataset (`kagglehub`), or your own COCO / YOLO / VOC zip or folder, with an optional teacher for distillation. It plots the curves, evaluates, and predicts on dataset images, **images you upload** and **a video** (an annotated MP4 plus per-frame charts). It then exports to ONNX / OpenVINO / LiteRT / TorchScript, checks the ONNX file torch-free, and saves the model file. That file is a `.pt` for a native model and a `.lofop.zip` for adapter weights. Part B **loads a model**: the one just trained, a file uploaded from your computer, a file in Colab or Drive, or a pretrained zoo model. It **fine-tunes** that model on COCO128 or a Kaggle dataset (new classes get a new head), compares the scores before and after, then predicts and exports again. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/lofop_end_to_end_colab.ipynb) |
 | [`train_coco128_colab.ipynb`](notebooks/train_coco128_colab.ipynb) | Downloads and previews **COCO128**, trains a student (`lofop-n/s/m/ex`, `lofop-mb-n/s`, `lf-detr-n/s`) with optional RT-DETR / RF-DETR teacher distillation, plots the curves, evaluates, shows predictions, exports a fused ONNX model and checks it on the torch-free runtime, then saves the run to Google Drive or a zip. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/train_coco128_colab.ipynb) |
 | [`model_zoo_test_colab.ipynb`](notebooks/model_zoo_test_colab.ipynb) | Tests **every model in `lofop.list_models()`**: opens it, runs it on COCO images (OCR models on a rendered text page, Grounding DINO with your text prompts), times it, counts parameters, exports the native models to ONNX and checks them torch-free, and writes one report table (`zoo_report.csv`) plus a latency chart. A failing model is recorded and the run continues. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/model_zoo_test_colab.ipynb) |
 | [`train_and_finetune_colab.ipynb`](notebooks/train_and_finetune_colab.ipynb) | **Trains a model, then fine-tunes it**, in one project folder on Google Drive, **safe against Colab disconnects**: every epoch saves the full training state (`last.pt`: weights, optimizer, learning-rate schedule, AMP scaler, EMA, position) and `best.pt` atomically to Drive, long epochs also save every `SAVE_EVERY_MINUTES`, and the run saves and stops by itself before `SESSION_HOURS`. Reconnect and *Run all*: finished stages are skipped and the stage in progress resumes at the saved epoch and batch. Ends with curves across all sessions, evaluation, predictions and an ONNX export. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tedo001/lofop-models-generator/blob/main/notebooks/train_and_finetune_colab.ipynb) |
@@ -98,7 +98,7 @@ from lmg.tasks import export_model
 run = naming.run_name("lofop-n", runs_root)            # "n-16-12-2026"
 LOFOP("lofop-n", image_size=64, class_names=["circle", "square"]).save(runs_root / run / "best.pt")
 onnx = export_model(str(runs_root / run / "best.pt"), fmt="onnx", out=out / "model.onnx",
-                    fuse=True, half=False, int8=False, dynamic=False, device="cpu",
+                    fuse=True, half=False, dynamic=False, device="cpu",
                     data=None, progress=print, parity=True)   # raises if parity fails
 ```
 
@@ -118,6 +118,8 @@ reference; [CONTRIBUTING.md](CONTRIBUTING.md#api-reference) shows how to build i
 - **LF-BACKV3 and DEIMv2 are not offered.** `lf-backv3-*` uses weights under Meta's DINOv3
   License, and the DEIMv2 License (`deim-*`) allows non-commercial use only. The studio and
   the Colab notebooks leave them out, also with LOFOP 1.3.2, which still lists them.
+- **TensorRT is not offered.** It is under NVIDIA's proprietary licence. Export to ONNX
+  instead; it runs on NVIDIA GPUs with ONNX Runtime.
 - **What the filter does not cover.** It checks each teacher's declared weight licence.
   It does not check the provenance of the data the weights were trained on, or the legal
   status of weights distilled from them. Those remain your responsibility.
@@ -129,17 +131,17 @@ reference; [CONTRIBUTING.md](CONTRIBUTING.md#api-reference) shows how to build i
 | ONNX | FP32 | Yes, numeric gate (max scaled difference ≤ 1e-3, two-way detection match) | — |
 | OpenVINO | FP32 / FP16 | Yes, numeric gate (FP16 limit 1e-2) | Needs `pip install ".[export]"`. FP16 box coordinates below one pixel can differ by more than 1e-2 in absolute terms while every detection still matches, so an FP16 export can fail the gate. |
 | LiteRT | FP32 | Yes, numeric gate | Needs `ai-edge-torch` (`.[export]`). |
-| TensorRT | FP16 / INT8 | Skipped (reported as skipped, not passed) | An engine runs only on the GPU it was built for; INT8 needs calibration images from a dataset. |
 | TorchScript (deprecated) | FP32 | Yes, numeric gate | Deprecated in PyTorch (`torch.jit.trace` and `torch.jit.script` warn). Kept for existing pipelines; prefer ONNX, OpenVINO or LiteRT. |
 
 The gate runs the exported file and the unfused checkpoint on up to 16 images of the
 chosen dataset (random images when none is chosen; the report says which). FP32 and FP16
 exports pass the **numeric gate**: the largest output difference is within the limit and
 every detection in either output has a match of the same class at IoU ≥ 0.9 in the other.
-INT8 models are checked with the **task gate** instead: a two-way match rate of at least
-0.9 and an mAP@50:95 drop of at most 0.01; when PyTorch makes no detections on the
-images, the report says *inconclusive* rather than passed. All limits are fields of
-`lmg.parity.ParityConfig`.
+The studio writes no INT8 files itself. For an ONNX file you quantise,
+`lmg.parity.check(..., precision="int8")` runs the **task gate** instead: a two-way match
+rate of at least 0.9 and an mAP@50:95 drop of at most 0.01; when PyTorch makes no
+detections on the images, the report says *inconclusive* rather than passed. All limits are
+fields of `lmg.parity.ParityConfig`.
 
 ## Training needs an NVIDIA GPU
 
@@ -169,7 +171,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 | **Train & Distill** | Students: `lofop-n/s/m/ex/seg/pos`, `lofop-mb-n/s`, `lf-detr-n/s/ex/seg`. Settings: image size, batch, gradient accumulation (effective batch shown), learning rate, AMP, epoch presets 30/100/300 or custom. Optional teacher: `rtdetr-l`, `rtdetr-x`, `rfdetr-medium` or `rfdetr-large` (Apache-2.0), running in FP16 under `no_grad`. Pause after the epoch, pause now, and resume. **Fine-tune** a model you trained before, optionally with a frozen backbone. |
 | **Live Dashboard** | Charts: mAP@50:95, mAP@50, precision, recall and F1; total, box, cls, DFL and distillation losses; learning rate, CUDA VRAM and img/s. Also shows ETA and a benchmark table: params, GFLOPs, CUDA FPS, FP32 and INT8 size. |
 | **Validate & Predict** | `evaluate()` with per-class AP, a confusion matrix and an optional teacher-vs-student comparison. Playground for photos, folders, videos and webcam 0, with a confidence slider, class filter, play/pause and scrub bar, and an annotated view side by side with the original. |
-| **Export & Publish** | Optional `fuse()`, then ONNX, TensorRT (FP16/INT8, calibrated on your dataset), OpenVINO, LiteRT or TorchScript (deprecated), each followed by the [parity gate](#export-backends-and-their-limits). Publishing builds a checked fused `.pt` + `.onnx` release with SHA-256 sums and uploads it to `tedo001/LOFOPV1-WEIGHTS` (or your own repository). |
+| **Export & Publish** | Optional `fuse()`, then ONNX, OpenVINO (FP32 or FP16), LiteRT or TorchScript (deprecated), each followed by the [parity gate](#export-backends-and-their-limits). Publishing builds a checked fused `.pt` + `.onnx` release with SHA-256 sums and uploads it to `tedo001/LOFOPV1-WEIGHTS` (or your own repository). |
 
 ### Screenshots
 

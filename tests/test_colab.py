@@ -184,6 +184,18 @@ def test_export_pt_row_copies_the_stage_file(tmp_path):
     assert (tmp_path / "export" / "pt" / "stage1.pt").read_bytes() == b"pt"
 
 
+@pytest.mark.parametrize("fmt", ["tensorrt", "Engine"])
+def test_export_refuses_tensorrt_without_installing_it(fmt, tmp_path, monkeypatch, capsys):
+    def never(*args, **kwargs):
+        raise AssertionError("no package may be installed")
+
+    monkeypatch.setattr(colab.subprocess, "run", never)
+    [row] = colab.export(None, None, None, [fmt], tmp_path / "export", "stage1", "cpu")
+    assert row["status"] == "failed: ValueError" and row["file"] == ""
+    said = capsys.readouterr().out
+    assert "proprietary licence" in said and "ONNX" in said
+
+
 def test_stage_of():
     assert colab.stage_of("/x/stage3_30cls_lofop-n.pt", 30) == 3
     assert colab.stage_of("my_model.pt", 20, 10) == 2

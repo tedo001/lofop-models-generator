@@ -5,6 +5,7 @@
 ### Removed
 
 - **LF-BACKV3 and DEIMv2** are gone from the notebooks, `lmg.colab` and the teacher check. LF-BACKV3 uses weights under Meta's DINOv3 License; the DEIMv2 License allows non-commercial use only. LOFOP 1.3.2 still lists both, so `lmg.catalog.REFUSED_PREFIXES` refuses them by name.
+- **TensorRT export**, with the FP16 / INT8 options that only it had. TensorRT is under NVIDIA's proprietary licence. ONNX files run on NVIDIA GPUs with ONNX Runtime. `lmg.catalog.REFUSED_FORMATS` refuses the format by name, also with LOFOP 1.3.2, which still has it. The `int8` arguments of `lmg.tasks.export_model` and `lmg.parity.precision_of` are gone; the INT8 task gate in `lmg.parity.check` stays for ONNX files you quantise yourself.
 
 ### Fixed
 
@@ -17,7 +18,7 @@
   - **Saving:** each stage saves `stage<N>_<classes>cls_<model>.pt` automatically, adapters included. The adapter's weight files are packed inside the `.pt`.
   - **Graphs:** one per loss term, validation and learning rate.
   - **Prediction:** a photo or video from your computer, a webcam photo, or the live webcam in Colab.
-  - **Export and download:** ONNX (checked torch-free), `.pt`, OpenVINO, TorchScript, LiteRT, TensorRT, each in its own folder.
+  - **Export and download:** ONNX (checked torch-free), `.pt`, OpenVINO, TorchScript, LiteRT, each in its own folder.
   - **Fine-tuning:** loads a saved `.pt` from this session, an upload or Drive. The data comes from the same dataset, COCO128, COCO val2017, Kaggle, a zip or a folder.
 - **`lmg.colab`**, the tested helpers behind that notebook: dataset loading, class stages (`class_plan`, `next_stage_classes`, `stage_split`), `EpochPrinter`, `train`, `save_pt` / `load_pt`, `add_classes` (grows a native class head and keeps every weight that fits), graphs, photo / video / webcam prediction, `export` and `download`.
 - **End-to-end Colab notebook** `notebooks/lofop_end_to_end_colab.ipynb`. It runs train, predict, export, load, fine-tune, predict and export in one notebook.
