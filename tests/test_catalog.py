@@ -63,9 +63,10 @@ def test_every_offered_teacher_has_a_licence_and_a_source():
         assert card.source and card.url.startswith("https://"), name
 
 
-@pytest.mark.parametrize("name", ["deimv2-s", "deimv2-m", "lf-backv3-t", "lf-backv3-s"])
-def test_dinov3_models_are_never_teachers(name):
-    """DINOv3-derived weights are under Meta's licence, not Apache-2.0."""
+@pytest.mark.parametrize("name", ["deim-n", "deimv2-n", "deimv2-s", "lf-backv3-t",
+                                  "lf-backv3-s"])
+def test_deimv2_and_dinov3_models_are_never_teachers(name):
+    """DEIMv2 is non-commercial and DINOv3 weights are under Meta's licence."""
     allowed, why = catalog.teacher_allowed(name)
     assert not allowed and why
     assert name not in catalog.teachers()

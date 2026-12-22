@@ -50,8 +50,8 @@ The Tests workflow builds the same reference and keeps it as the `api-docs` arti
   to make an export pass; report the case in an issue instead.
 - **Numbers carry their protocol.** A benchmark result records how it was timed; an
   estimate is labelled as one.
-- **Teachers are Apache-2.0 only**, students are LOFOP-native, and DINOv3-based models are
-  never teachers. Changes to the teacher list need a source for the weights' licence.
+- **Teachers are Apache-2.0 only**, students are LOFOP-native, and DEIMv2 and DINOv3-based
+  models are never offered. Changes to the teacher list need a source for the weights' licence.
 - **Tests.** Each fix comes with a test that fails without it. Never weaken or skip an
   existing test to make a change pass.
 - **Style.** `ruff` with line length 100; docstrings say what a function does and what

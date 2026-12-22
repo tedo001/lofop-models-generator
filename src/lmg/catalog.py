@@ -16,6 +16,15 @@ from dataclasses import dataclass
 #: The teachers this application offers for distillation, in menu order.
 TEACHER_CHOICES = ("rtdetr-l", "rtdetr-x", "rfdetr-medium", "rfdetr-large")
 
+#: Name prefixes refused whatever LOFOP says: LOFOP 1.3.2 and earlier listed DEIMv2 as
+#: Apache-2.0, but the DEIMv2 License allows non-commercial use only, and LF-BACKV3 is
+#: built on weights under Meta's DINOv3 License.
+REFUSED_PREFIXES = {
+    "deim": "is a DEIMv2 model; the DEIMv2 License allows non-commercial use only",
+    "lf-backv3": "is built on DINOv3 weights, under Meta's DINOv3 License",
+    "lfbackv3": "is built on DINOv3 weights, under Meta's DINOv3 License",
+}
+
 #: Export formats, as (registry name, label, file suffix).
 EXPORT_FORMATS = (
     ("onnx", "ONNX", ".onnx"),
@@ -80,6 +89,9 @@ def teacher_allowed(name: str) -> tuple[bool, str]:
     from lofop.core.exceptions import ModelError
     from lofop.zoo import adapter_spec
 
+    for prefix, reason in REFUSED_PREFIXES.items():
+        if name.lower().startswith(prefix):
+            return False, f"{name} {reason}"
     try:
         spec = adapter_spec(name)
     except ModelError as error:

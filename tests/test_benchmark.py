@@ -126,3 +126,16 @@ def test_measure_fills_map_from_the_selected_dataset(qtbot, tiny_checkpoint, sha
     float(page.table.item(0, 1).text())
     assert "shapes val split" in page.bench_note.text()
     assert "64 px" in page.bench_note.text()  # the checkpoint's size, not 640
+
+
+@pytest.mark.parametrize("attributes", [("hf_model",), ("rf_model", "model", "model"), ("model",)])
+def test_benchmark_finds_the_network_of_every_model_kind(attributes):
+    """Adapters keep their network in ``hf_model`` or inside ``rf_model``, not in ``model``."""
+    from types import SimpleNamespace
+
+    from lmg.tasks import _network
+
+    network = model = object()
+    for name in reversed(attributes):
+        model = SimpleNamespace(**{name: model})
+    assert _network(model) is network

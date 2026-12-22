@@ -41,7 +41,7 @@ SOURCES = ("coco128", "COCO val2017 (5k images, ~1 GB download)", "Kaggle datase
            "upload a zip", "folder in Colab or Drive")
 
 #: Families trained by the notebook: LOFOP-native models and the trainable adapters.
-NATIVE_FAMILIES = ("lofop", "lf-detr", "lf-backv3", "lofop-v1")
+NATIVE_FAMILIES = ("lofop", "lf-detr", "lofop-v1")
 ADAPTER_FAMILIES = ("rtdetr", "rfdetr", "dfine")
 
 #: Marks a .pt written by :func:`save_pt` that holds an adapter's weight files.

@@ -342,6 +342,15 @@ TIMING_PROTOCOL = {
 }
 
 
+def _network(model: Any) -> Any:
+    """The PyTorch network of a LOFOP model or of one of its pretrained adapters."""
+    if hasattr(model, "hf_model"):  # RT-DETR, D-FINE
+        return model.hf_model
+    if hasattr(model, "rf_model"):  # RF-DETR: wrapper -> its model -> the module
+        return model.rf_model.model.model
+    return model.model
+
+
 def benchmark(path: str, image_size: int | None = None, *, progress: Progress, data: Any = None,
               class_names: list[str] | None = None, device: str = "cpu") -> dict[str, Any]:
     """Parameters, FLOPs, speed, size and accuracy of a checkpoint.
@@ -364,7 +373,7 @@ def benchmark(path: str, image_size: int | None = None, *, progress: Progress, d
     if not image_size:
         image_size = int(getattr(model, "image_size", None) or 640)
     progress(f"counting FLOPs and timing at {image_size} px (CUDA when present)")
-    report = benchmark_model(model.model, getattr(model, "name", path), image_size=image_size)
+    report = benchmark_model(_network(model), getattr(model, "name", path), image_size=image_size)
     import torch
 
     protocol = dict(TIMING_PROTOCOL, image_size=int(image_size),

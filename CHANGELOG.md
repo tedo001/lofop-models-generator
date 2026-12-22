@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Removed
+
+- **LF-BACKV3 and DEIMv2** are gone from the notebooks, `lmg.colab` and the teacher check. LF-BACKV3 uses weights under Meta's DINOv3 License; the DEIMv2 License allows non-commercial use only. LOFOP 1.3.2 still lists both, so `lmg.catalog.REFUSED_PREFIXES` refuses them by name.
+
+### Fixed
+
+- Benchmarking a pretrained adapter (RT-DETR, D-FINE, RF-DETR) failed with an `AttributeError`; it now measures the adapter's network.
+
 ### Added
 
 - **Simple class-incremental Colab notebook** `notebooks/lofop_simple_colab.ipynb`. Stage 1 trains the first 10 classes; every fine-tune adds the next 10 and keeps the classes the model knows.
